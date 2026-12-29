@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anadolu'nun Büyülü Masalları | Sözlü Bellek Arşivi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <canvas id="yildizlar" aria-hidden="true"></canvas>
+
+  <!-- Üst Bilgi Başlığı -->
+  <header>
+    <!-- Gökyüzü saati: güneş ya da ay günün saatine göre yay çizer -->
+    <div class="gok" aria-hidden="true">
+      <div id="bulutlar"></div>
+      <div class="gok-cismi" id="gokCismi"><div id="gokGovde"></div><span id="gokSaat"></span></div>
+    </div>
+    <!-- Şehri ve havayı gösteren fener -->
+    <div class="fener" id="fener">
+      <div id="fenerSalla">
+        <svg viewBox="0 0 150 230" aria-hidden="true">
+          <path d="M75 0V52" stroke="#E8A0FF" stroke-width="3"/>
+          <path d="M57 66a18 18 0 0 1 36 0" fill="none" stroke="#ffd65c" stroke-width="5"/>
+          <path d="M42 84L58 66H92L108 84Z" fill="#ffb52e"/>
+          <path class="cam" d="M30 88H120Q140 140 116 196H34Q10 140 30 88Z"/>
+          <path d="M26 82H124V92H26ZM34 194H116V206H34Z" fill="#ffb52e"/>
+          <path d="M68 206H82L75 226Z" fill="#E8A0FF"/>
+        </svg>
+        <p><span id="fenerSehir">İstanbul</span><strong id="fenerDerece"></strong><span id="fenerHava"></span></p>
+      </div>
+    </div>
+
+    <!-- Bugünün ay evresi ve gün batımı -->
+    <div class="ay-rozeti" id="ayRozeti"></div>
+    <h1>Bir Varmış Bir Yokmuş</h1>
+    <p>Karanlık göklerin altında parıldayan 8 kadim masal.</p>
+
+    <!-- Bu havanın masalı -->
+    <section class="hava-kart" id="havaKart" aria-live="polite" aria-label="Bugünün masalı">
+      <img id="havaResim" src="images/image7.jpeg" alt="">
+      <div>
+        <h2 id="havaMasal"></h2>
+        <p id="havaSoz"></p>
+        <button type="button" class="ana-dugme" id="havaOku">Bu masalı oku</button>
+      </div>
+    </section>
+
+    <!-- Köy silueti: akşam pencereler ışıklanır -->
+    <svg class="manzara" id="manzara" viewBox="0 0 1440 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path class="tepe arka" d="M0 130Q180 40 380 110T760 90T1120 100T1440 60V230H0Z"/>
+      <path class="tepe orta" d="M0 175Q240 95 520 160T1000 140T1440 130V230H0Z"/>
+      <g class="tepe on">
+        <path d="M150 178V136L190 112 230 136V178ZM238 178V146L268 126 298 146V178ZM96 182V152L120 136 144 152V182Z"/>
+        <path d="M1130 172V128L1172 102 1214 128V172ZM1222 172V142L1252 122 1282 142V172ZM1070 178V146L1096 128 1122 146V178Z"/>
+        <path d="M1318 170V86h16V170ZM1314 86a12 14 0 0 1 24 0ZM1325 72V52h2V72Z"/>
+        <path d="M40 184q-26-10-14-34q-4-26 18-28q20-10 30 12q18 10 6 30q-4 18-26 18v26H46ZM1392 172q-24-10-14-32q-2-24 18-26q20-6 28 14q16 12 4 28q-6 14-22 14v26H1398Z"/>
+        <path d="M690 186V146q0-22 30-22t30 22V186ZM676 186h88v12H676Z"/>
+        <path d="M0 200Q300 158 720 194T1440 170V230H0Z"/>
+      </g>
+      <path class="cesme-su" d="M720 154V182" />
+      <g class="pencereler">
+        <path d="M168 146h13v15h-13zM198 146h13v15h-13zM260 150h13v14h-13zM113 158h11v12h-11z"/>
+        <path d="M1150 138h13v15h-13zM1182 138h13v15h-13zM1245 146h13v14h-13zM1090 152h12v13h-12z"/>
+      </g>
+    </svg>
+  </header>
+
+  <main>
+    <!-- Arama ve Filtreleme Kontrolleri -->
+    <section class="controls-panel" aria-label="Arama ve Filtreleme">
+      <div class="search-wrapper">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Yıldızların arasında masal ara..."
+          aria-label="Masallarda ara"
+        >
+      </div>
+
+      <div class="filter-tags" id="genreFilters">
+        <button class="filter-btn active" data-filter="all">Tüm Masallar</button>
+        <button class="filter-btn" data-filter="Olağanüstü">Olağanüstü</button>
+        <button class="filter-btn" data-filter="Hayvan Masalı">Hayvan Masalı</button>
+        <button class="filter-btn" data-filter="Gerçekçi Masal">Gerçekçi</button>
+      </div>
+    </section>
+
+    <!-- 8 Masal Kartının Listelendiği Grid Alanı -->
+    <section class="story-grid" id="storyGrid" aria-label="Masal Listesi">
+      <!-- JavaScript tarafından dinamik oluşturulur -->
+    </section>
+
+    <p id="noResults">Aradığınız yıldız haritasında bir masal parıldamadı.</p>
+
+    <!-- Motiflerden masal ve resim kurma oyunu -->
+    <section class="bolum acilir" id="dusla" aria-labelledby="duslaBaslik">
+      <h2 id="duslaBaslik">Masalını Düşle</h2>
+      <p class="bolum-giris">Masallardan bir kahraman, sihirli bir nesne ve bir yer seç. Dışarıdaki hava da masalına karışsın.</p>
+      <div class="dusla-duzen">
+        <div>
+          <h3>Kahraman</h3><div class="parcalar" data-parca="kahraman"></div>
+          <h3>Sihirli nesne</h3><div class="parcalar" data-parca="nesne"></div>
+          <h3>Yer</h3><div class="parcalar" data-parca="yer"></div>
+        </div>
+        <div class="dusla-sayfa">
+          <div class="dusla-resim" id="duslaResim"><span>Resmin burada belirecek</span></div>
+          <p class="dusla-cumle" id="duslaCumle" aria-live="polite"></p>
+          <div class="dusla-dugmeler">
+            <button type="button" class="ana-dugme" id="duslaCiz">Resmini çiz</button>
+            <button type="button" class="yazi-dugme" id="duslaKaristir">Karıştır</button>
+          </div>
+          <p class="kucuk" id="duslaHak"></p>
+          <p class="dusla-durum" id="duslaDurum" aria-live="polite"></p>
+          <p class="kucuk">Resimleri yapay zekâ çizer.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Duyguya göre masal seçme -->
+    <section class="bolum acilir" id="duygu" aria-labelledby="duyguBaslik">
+      <h2 id="duyguBaslik">Bugün Canın Ne İstiyor?</h2>
+      <p class="bolum-giris">Bir duygu seç. Yıldızı en çok parlayan masal en üstte.</p>
+      <div class="duygular" role="group" aria-label="Duygu">
+        <button type="button" data-duygu="Macera"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 54L24 18 36 38 44 26 60 54Z" fill="#83E7FF"/><path d="M24 18l6 10-6 4-5-5Z" fill="#fff"/><path d="M30 54q8-6 2-11t4-9" fill="none" stroke="#120042" stroke-width="3" stroke-dasharray="4 4"/></svg>Macera</button>
+        <button type="button" data-duygu="Gerilim"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 56V30Q8 8 32 8T56 30V56L48 48 40 56 32 48 24 56 16 48Z" fill="#E8A0FF"/><circle cx="24" cy="29" r="5" fill="#120042"/><circle cx="40" cy="29" r="5" fill="#120042"/><path d="M24 42q8-6 16 0" stroke="#120042" stroke-width="3" fill="none" stroke-linecap="round"/></svg>Gerilim</button>
+        <button type="button" data-duygu="Sihir"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 56L38 26" stroke="#120042" stroke-width="6" stroke-linecap="round"/><path d="M42 4l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#ffd65c"/><circle cx="14" cy="18" r="3.500" fill="#006EE9"/><circle cx="54" cy="48" r="3.500" fill="#006EE9"/></svg>Sihir</button>
+        <button type="button" data-duygu="Sevgi"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 56C4 38 6 12 20 12q8 0 12 9q4-9 12-9c14 0 16 26-12 44Z" fill="#ff8fc0"/><path d="M18 22q-4 3-3 9" stroke="#fff" stroke-width="3.500" fill="none" stroke-linecap="round"/></svg>Sevgi</button>
+      </div>
+      <div class="filter-tags" role="group" aria-label="Yaş">
+        <button type="button" class="yas-dugme" data-yas="99">Her yaş</button>
+        <button type="button" class="yas-dugme" data-yas="6">6–7 yaş</button>
+        <button type="button" class="yas-dugme" data-yas="8">8–9 yaş</button>
+        <button type="button" class="yas-dugme" data-yas="10">10 ve üstü</button>
+      </div>
+      <ol class="duygu-liste" id="duyguListe"></ol>
+      <p class="kucuk">Yaşlar, metindeki gerilim kelimelerine göre verilmiş önerilerdir.</p>
+    </section>
+  </main>
+
+  <!-- Masal Okuma Penceresi (Dialog) -->
+  <dialog id="readerDialog">
+    <div class="reader-header">
+      <button class="dialog-close-btn" id="closeDialogBtn" aria-label="Kapat">×</button>
+      <img id="modalImg" src="" alt="Masal Görseli">
+    </div>
+    <div class="reader-body">
+      <div class="reader-meta-bar">
+        <span class="reader-genre" id="modalGenre">Tür</span>
+        <span class="card-no" id="modalNo">★ MASAL 01</span>
+      </div>
+      <h2 id="modalTitle">Masal Başlığı</h2>
+      <div class="okur-arac">
+        <div class="rozetler" id="okurRozet"></div>
+        <div class="ses-dugmeler">
+          <button type="button" class="ezgi-dugme" id="okuDugme" aria-pressed="false">Masalı bana oku</button>
+          <button type="button" class="ezgi-dugme" id="ezgiDugme" aria-pressed="false">♪ Masalın ezgisini çal</button>
+        </div>
+      </div>
+      <p class="oku-not" id="okuNot" role="status"></p>
+      <div class="reader-text" id="modalStoryContent"></div>
+    </div>
+  </dialog>
+
+  <!-- Kaynakça Bölümü -->
+  <section class="reference-section" id="kaynakca">
+    <div class="reference-inner">
+      <h2>Kaynakça</h2>
+      <ol class="ref-list">
+        <li class="ref-item">
+          <span>T.C. Kültür ve Turizm Bakanlığı. <em>Kütüphaneler ve Yayımlar Genel Müdürlüğü - E-Kitap Masallar Arşivi</em>.</span>
+          <span class="ref-desc">Kül Eşek, Mitişik Kız, Dürümcekli Kadın Masalı, Cihan Şah’a Söylenmeyen Sır ve Kaplumbağa Kabuğu</span>
+        </li>
+        <li class="ref-item">
+          <span>TÜMAK (Türkiye Masal Kültürü Arşivi / Araştırmaları).</span>
+          <span class="ref-desc">Tütüncü Kızı</span>
+        </li>
+        <li class="ref-item">
+          <span>Alangu, Tahir. (2020). <em>Billur Köşk Masalları</em>. İstanbul: Yapı Kredi Yayınları. (Halk Edebiyatı: 3)</span>
+          <span class="ref-desc">Tasa Kuşu</span>
+        </li>
+        <li class="ref-item">
+          <span>Tezel, Naki. (1971). <em>Türk Masalları</em>. İstanbul: Millî Eğitim Bakanlığı Yayınları. ("Sihirli Çeşme", ss. 436–441)</span>
+          <span class="ref-desc">Sihirli Çeşme</span>
+        </li>
+        <li class="ref-item">
+          <span>Hava verisi: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0). Şehir bilgisi: BigDataCloud. Resimler: Pollinations.ai.</span>
+          <span class="ref-desc">Günün havası ve Masalını Düşle</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <footer>
+    Bir varmış, hep var olsun; Anadolu’nun masalları nesilden nesile yaşamaya devam etsin.
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+  <script src="features.js"></script>
+</body>
+</html>
