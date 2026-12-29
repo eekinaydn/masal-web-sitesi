@@ -38,6 +38,4 @@ Konum izni verilmezse İstanbul kullanılır. BigDataCloud yalnızca cihazdan ge
 ## Kütüphaneler
 GSAP + ScrollTrigger · Python: re, NLTK, scikit-learn, Transformers (BERT), Pandas, Matplotlib, Seaborn, WordCloud, Plotly
 
-## Bağlantılar
 - **Geliştirici:** Ekin Aydın
-- **Vize Sunum Videosu:** [Videoyu İzle](https://youtu.be/d5sJ6WxJ2zA)
